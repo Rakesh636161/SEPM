@@ -1,0 +1,201 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.65;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 0.25;
+  }
+  100% {
+    transform: scale(0.95);
+    opacity: 0.65;
+  }
+}
+
+@keyframes dashFlow {
+  to {
+    stroke-dashoffset: -48;
+  }
+}
+
+@keyframes typingBounce {
+  0%, 80%, 100% {
+    transform: translateY(0);
+    opacity: 0.45;
+  }
+  40% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 5.5s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: floatSlow 6.5s ease-in-out 1.2s infinite;
+}
+
+.animate-pulse-ring {
+  animation: pulseRing 4.2s ease-in-out infinite;
+}
+
+.animate-dash-flow {
+  stroke-dasharray: 6 6;
+  animation: dashFlow 2.4s linear infinite;
+}
+
+.typing-dot {
+  animation: typingBounce 1.2s infinite ease-in-out;
+}
+
+.typing-dot-2 {
+  animation: typingBounce 1.2s infinite ease-in-out 0.18s;
+}
+
+.typing-dot-3 {
+  animation: typingBounce 1.2s infinite ease-in-out 0.36s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-float-slow,
+  .animate-float-delayed,
+  .animate-pulse-ring,
+  .animate-dash-flow,
+  .typing-dot,
+  .typing-dot-2,
+  .typing-dot-3 {
+    animation: none !important;
+  }
+}
+
+/* Academic prose & markdown table styling */
+.sepm-markdown h1,
+.sepm-markdown h2,
+.sepm-markdown h3,
+.sepm-markdown h4 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  margin-top: 1.15em;
+  margin-bottom: 0.45em;
+}
+
+.sepm-markdown h1:first-child,
+.sepm-markdown h2:first-child,
+.sepm-markdown h3:first-child {
+  margin-top: 0;
+}
+
+.sepm-markdown h1 { font-size: 1.25rem; }
+.sepm-markdown h2 { font-size: 1.1rem; }
+.sepm-markdown h3 { font-size: 1rem; }
+
+.sepm-markdown p {
+  margin-bottom: 0.75em;
+  line-height: 1.65;
+}
+
+.sepm-markdown p:last-child {
+  margin-bottom: 0;
+}
+
+.sepm-markdown ul,
+.sepm-markdown ol {
+  margin: 0.55em 0 0.85em 1.25rem;
+}
+
+.sepm-markdown ul {
+  list-style-type: disc;
+}
+
+.sepm-markdown ol {
+  list-style-type: decimal;
+}
+
+.sepm-markdown li {
+  margin-bottom: 0.35em;
+  line-height: 1.6;
+}
+
+.sepm-markdown strong {
+  font-weight: 600;
+}
+
+.sepm-markdown table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.9rem 0;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.sepm-markdown th,
+.sepm-markdown td {
+  padding: 0.6rem 0.75rem;
+  text-align: left;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+}
+
+.sepm-markdown th {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.8125rem;
+}
+
+.sepm-markdown pre {
+  padding: 0.85rem 1rem;
+  border-radius: 0.75rem;
+  overflow-x: auto;
+  margin: 0.75rem 0;
+  font-size: 0.8125rem;
+}
+
+.sepm-markdown code {
+  font-size: 0.85em;
+  padding: 0.15em 0.35em;
+  border-radius: 0.35rem;
+}
+
+.sepm-markdown pre code {
+  padding: 0;
+  background: transparent;
+}
